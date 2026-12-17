@@ -19,12 +19,22 @@ if [ -z "$DB_URL" ] && [ -n "$DATABASE_URL" ]; then
   DB_AND_QUERY="${HOST_AND_DB#*/}"
   DB_NAME="${DB_AND_QUERY%%\?*}"
 
+  QUERY_PART=""
+  if echo "$DB_AND_QUERY" | grep -q "\?"; then
+    QUERY_PART="?${DB_AND_QUERY#*\?}"
+  elif echo "$HOST_PART" | grep -q "\.render\.com"; then
+    QUERY_PART="?sslmode=require"
+  fi
+
   case "$HOST_PART" in
     *:*) JDBC_HOST="$HOST_PART" ;;
     *)   JDBC_HOST="${HOST_PART}:5432" ;;
   esac
 
-  export DB_URL="jdbc:postgresql://${JDBC_HOST}/${DB_NAME}"
+  export DB_URL="jdbc:postgresql://${JDBC_HOST}/${DB_NAME}${QUERY_PART}"
+  echo "[entrypoint] Configured DB_URL=jdbc:postgresql://${JDBC_HOST}/${DB_NAME}${QUERY_PART}"
+elif [ -z "$DB_URL" ]; then
+  echo "[entrypoint] WARNING: Neither DATABASE_URL nor DB_URL is set. Falling back to localhost:5432."
 fi
 
 # Auto-build https URLs when PaaS injects bare hostnames (e.g. Render fromService.host)
