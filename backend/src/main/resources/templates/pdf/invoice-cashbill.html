@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <title th:text="${inv.invoiceNumber}">Invoice</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 14mm 12mm 14mm 12mm;
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #1e293b;
+            margin: 0;
+            padding: 0;
+        }
+        .sheet {
+            border: 2px solid #1e3a8a;
+            padding: 14px;
+        }
+        .header-table {
+            width: 100%;
+            border-bottom: 2px solid #1e3a8a;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-collapse: collapse;
+        }
+        .brand-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3a8a;
+            letter-spacing: 0.5px;
+            margin: 0 0 2px 0;
+        }
+        .brand-sub {
+            font-size: 11px;
+            font-weight: bold;
+            color: #475569;
+            margin: 0 0 4px 0;
+            text-transform: uppercase;
+        }
+        .brand-meta {
+            font-size: 10px;
+            color: #334155;
+            line-height: 1.4;
+        }
+        .doc-badge {
+            text-align: right;
+            vertical-align: top;
+        }
+        .doc-badge-title {
+            display: inline-block;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 6px;
+        }
+        .doc-meta {
+            font-size: 10.5px;
+            line-height: 1.5;
+        }
+        .customer-box {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+        .customer-box td {
+            padding: 7px 10px;
+            vertical-align: top;
+            font-size: 10.5px;
+            line-height: 1.45;
+        }
+        .section-label {
+            font-weight: bold;
+            color: #1e3a8a;
+            text-transform: uppercase;
+            font-size: 9.5px;
+            margin-bottom: 2px;
+        }
+        .items-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 12px;
+        }
+        .items-table th {
+            background-color: #1e3a8a;
+            color: #ffffff;
+            font-weight: bold;
+            text-align: left;
+            padding: 6px 7px;
+            border: 1px solid #1e3a8a;
+            font-size: 10px;
+        }
+        .items-table th.num,
+        .items-table td.num {
+            text-align: right;
+        }
+        .items-table th.center,
+        .items-table td.center {
+            text-align: center;
+        }
+        .items-table td {
+            border: 1px solid #cbd5e1;
+            padding: 6px 7px;
+            vertical-align: top;
+            font-size: 10.5px;
+        }
+        .item-desc {
+            font-weight: bold;
+            color: #0f172a;
+        }
+        .meas-list {
+            margin: 3px 0 0 0;
+            padding-left: 12px;
+            font-size: 9.5px;
+            color: #475569;
+        }
+        .summary-row {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 14px;
+        }
+        .terms-col {
+            width: 56%;
+            vertical-align: top;
+            padding-right: 14px;
+        }
+        .totals-col {
+            width: 44%;
+            vertical-align: top;
+        }
+        .totals-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .totals-table td {
+            padding: 5px 8px;
+            border: 1px solid #cbd5e1;
+            font-size: 10.5px;
+        }
+        .totals-table td.val {
+            text-align: right;
+            font-weight: bold;
+        }
+        .grand-row td {
+            background-color: #eff6ff;
+            color: #1e3a8a;
+            font-size: 12px;
+            font-weight: bold;
+            border-top: 2px solid #1e3a8a;
+        }
+        .balance-row td {
+            background-color: #fef2f2;
+            color: #991b1b;
+            font-weight: bold;
+        }
+        .terms-box {
+            border: 1px solid #cbd5e1;
+            padding: 8px 10px;
+            background-color: #f8fafc;
+            font-size: 9.5px;
+            line-height: 1.45;
+            white-space: pre-line;
+        }
+        .footer-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+        .sig-box {
+            text-align: right;
+            padding-top: 28px;
+            font-size: 10.5px;
+        }
+        .sig-line {
+            display: inline-block;
+            border-top: 1px solid #334155;
+            padding-top: 4px;
+            min-width: 170px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div class="sheet">
+    <table class="header-table">
+        <tr>
+            <td style="width: 62%; vertical-align: top;">
+                <div class="brand-title" th:text="${shop.shopName}">NISSI ALUMINIUM WORKS</div>
+                <div class="brand-sub" th:text="${shop.tagline}">SALES &amp; SERVICES</div>
+                <div class="brand-meta">
+                    <span th:text="${shop.address}">Shop Address</span><br/>
+                    <strong>Contact:</strong> <span th:text="${shop.mobile}">9876543210</span>
+                    <span th:if="${shop.email != null}"> | <strong>Email:</strong> <span th:text="${shop.email}"></span></span>
+                </div>
+            </td>
+            <td class="doc-badge" style="width: 38%;">
+                <div class="doc-badge-title">TAX / CASH INVOICE</div>
+                <div class="doc-meta">
+                    <strong>Invoice No:</strong> <span th:text="${inv.invoiceNumber}">NAW-INV-001</span><br/>
+                    <strong>Date:</strong> <span th:text="${formattedDate}">17-Dec-2026</span><br/>
+                    <strong>Ref Quotation:</strong> <span th:text="${inv.quotation.quotationNumber}">NAW-QUO-001</span><br/>
+                    <span th:if="${inv.dueDate != null}"><strong>Due Date:</strong> <span th:text="${formattedDueDate}"></span></span>
+                </div>
+            </td>
+        </tr>
+    </table>
+
+    <table class="customer-box">
+        <tr>
+            <td style="width: 55%;">
+                <div class="section-label">Billed To</div>
+                <div><strong th:text="${customer.name}">Customer Name</strong></div>
+                <div>Mobile: <span th:text="${customer.mobile}">9876543210</span></div>
+                <div th:if="${customer.address != null and !customer.address.isEmpty()}" th:text="${customer.address}">Address</div>
+            </td>
+            <td style="width: 45%;">
+                <div class="section-label">Site &amp; Payment Status</div>
+                <div><strong>Site:</strong> <span th:text="${customer.siteName != null ? customer.siteName : '-'}">Site Name</span></div>
+                <div><strong>Payment Status:</strong> <span th:text="${inv.paymentStatus}">UNPAID</span></div>
+            </td>
+        </tr>
+    </table>
+
+    <table class="items-table">
+        <thead>
+        <tr>
+            <th class="center" style="width: 6%;">S.No</th>
+            <th style="width: 34%;">Particulars / Work Description</th>
+            <th style="width: 24%;">Measurements / Dimensions</th>
+            <th class="num" style="width: 11%;">Qty / Unit</th>
+            <th class="num" style="width: 11%;">Rate (Rs.)</th>
+            <th class="num" style="width: 14%;">Amount (Rs.)</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="item : ${inv.items}">
+            <td class="center" th:text="${item.serialNo}">1</td>
+            <td>
+                <div class="item-desc" th:text="${item.description}">Three Track Partition</div>
+            </td>
+            <td>
+                <div th:if="${item.measurements.isEmpty()}" th:text="${item.dimensionsLabel != null ? item.dimensionsLabel : '-'}">57 x 190</div>
+                <ul class="meas-list" th:if="${!item.measurements.isEmpty()}">
+                    <li th:each="m : ${item.measurements}">
+                        <span th:if="${m.label != null}" th:text="${m.label + ': '}"></span>
+                        <span th:text="${currencyFmt.qty(m.width) + ' x ' + currencyFmt.qty(m.height)}">7 x 4</span>
+                        <span th:if="${m.pieces > 1}" th:text="${' x ' + m.pieces + ' pcs'}"></span>
+                        <span> = </span>
+                        <strong th:text="${currencyFmt.qty(m.areaOrQty) + ' ' + item.unit}">28 SFT</strong>
+                    </li>
+                </ul>
+            </td>
+            <td class="num">
+                <span th:text="${currencyFmt.qty(item.totalQuantity)}">112</span>
+                <span th:text="${item.unit}">SFT</span>
+            </td>
+            <td class="num" th:text="${currencyFmt.format(item.rate)}">360.00</td>
+            <td class="num">
+                <strong th:text="${currencyFmt.format(item.finalAmount)}">40,320.00</strong>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <table class="summary-row">
+        <tr>
+            <td class="terms-col">
+                <div class="section-label">Terms &amp; Conditions / Notes</div>
+                <div class="terms-box">
+                    <div th:if="${inv.termsAndConditions != null and !inv.termsAndConditions.isEmpty()}" th:text="${inv.termsAndConditions}"></div>
+                    <div th:if="${inv.termsAndConditions == null or inv.termsAndConditions.isEmpty()}">
+                        1. Goods/works supplied against accepted quotation.
+                        2. Please make payments via Cash / UPI / Bank Transfer referencing the Invoice Number.
+                    </div>
+                    <div th:if="${inv.notes != null and !inv.notes.isEmpty()}" style="margin-top: 6px;">
+                        <strong>Note:</strong> <span th:text="${inv.notes}"></span>
+                    </div>
+                </div>
+            </td>
+            <td class="totals-col">
+                <table class="totals-table">
+                    <tr>
+                        <td>Subtotal</td>
+                        <td class="val" th:text="${'Rs. ' + currencyFmt.format(inv.subtotal)}">Rs. 51,120.00</td>
+                    </tr>
+                    <tr th:if="${inv.discountAmount.signum() > 0}">
+                        <td>Discount (-)</td>
+                        <td class="val" th:text="${'Rs. ' + currencyFmt.format(inv.discountAmount)}">Rs. 0.00</td>
+                    </tr>
+                    <tr th:if="${inv.additionalCharges.signum() > 0}">
+                        <td>Additional Charges (+)</td>
+                        <td class="val" th:text="${'Rs. ' + currencyFmt.format(inv.additionalCharges)}">Rs. 0.00</td>
+                    </tr>
+                    <tr class="grand-row">
+                        <td>Grand Total</td>
+                        <td class="val" th:text="${'Rs. ' + currencyFmt.format(inv.grandTotal)}">Rs. 51,120.00</td>
+                    </tr>
+                    <tr>
+                        <td>Amount Received</td>
+                        <td class="val" th:text="${'Rs. ' + currencyFmt.format(inv.amountReceived)}">Rs. 0.00</td>
+                    </tr>
+                    <tr class="balance-row">
+                        <td>Remaining Balance</td>
+                        <td class="val" th:text="${'Rs. ' + currencyFmt.format(inv.remainingBalance)}">Rs. 51,120.00</td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+
+    <table class="footer-table">
+        <tr>
+            <td style="width: 55%; vertical-align: bottom; font-size: 9.5px; color: #475569;">
+                Thank you for choosing <span th:text="${shop.shopName}">Nissi Aluminium Works</span>!<br/>
+                <em>This is a computer-generated invoice.</em>
+            </td>
+            <td class="sig-box" style="width: 45%;">
+                <div class="sig-line">Authorized Signature<br/><span th:text="${shop.shopName}" style="font-weight: normal; font-size: 9.5px;">Nissi Aluminium Works</span></div>
+            </td>
+        </tr>
+    </table>
+</div>
+</body>
+</html>
