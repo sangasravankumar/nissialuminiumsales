@@ -1,0 +1,8 @@
+.git/
+frontend/
+backups/
+storage/
+.env
+*.log
+backend/target/
+backend/storage/
