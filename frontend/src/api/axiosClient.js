@@ -16,9 +16,18 @@ const api = axios.create({
   },
 });
 
+const PUBLIC_AUTH_PATHS = [
+  '/auth/admin/login',
+  '/auth/shop/login',
+  '/auth/shop/forgot-password',
+];
+
 api.interceptors.request.use((config) => {
+  const url = config.url || '';
+  const isPublicEndpoint =
+    PUBLIC_AUTH_PATHS.some((path) => url.startsWith(path)) || url.startsWith('/public/');
   const token = localStorage.getItem('nissi_token');
-  if (token) {
+  if (token && !isPublicEndpoint) {
     config.headers.Authorization = `Bearer ${token}`;
   }
   return config;

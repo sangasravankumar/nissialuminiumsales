@@ -43,6 +43,15 @@ public class JwtAuthFilter extends OncePerRequestFilter {
     }
 
     @Override
+    protected boolean shouldNotFilter(HttpServletRequest request) {
+        String path = request.getRequestURI();
+        return path.equals("/api/v1/auth/admin/login")
+                || path.equals("/api/v1/auth/shop/login")
+                || path.equals("/api/v1/auth/shop/forgot-password")
+                || path.startsWith("/api/v1/public/");
+    }
+
+    @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
                                     FilterChain filterChain) throws ServletException, IOException {

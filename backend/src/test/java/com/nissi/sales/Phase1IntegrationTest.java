@@ -100,6 +100,19 @@ class Phase1IntegrationTest {
                         .header("Authorization", "Bearer " + tempShopToken))
                 .andExpect(status().isForbidden());
 
+        // Admin login must succeed even if a stale temp shop token is attached
+        mockMvc.perform(post("/api/v1/auth/admin/login")
+                        .header("Authorization", "Bearer " + tempShopToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {
+                                  "identifier": "admin@nissialuminium.com",
+                                  "password": "Admin@12345"
+                                }
+                                """))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.role").value("SUPER_ADMIN"));
+
         // Change password
         MvcResult changedRes = mockMvc.perform(post("/api/v1/auth/shop/change-password")
                         .header("Authorization", "Bearer " + tempShopToken)
