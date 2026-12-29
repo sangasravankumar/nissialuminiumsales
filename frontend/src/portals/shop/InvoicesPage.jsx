@@ -60,8 +60,8 @@ export default function InvoicesPage() {
         </Link>
       </div>
 
-      <div className="card mb-5 space-y-3 p-3.5 sm:space-y-4 sm:p-4">
-        <div className="flex flex-wrap gap-1.5 sm:gap-2">
+      <div className="mb-5 space-y-3">
+        <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-1">
           {STATUS_TABS.map((s) => (
             <button
               key={s || 'ALL'}
@@ -69,10 +69,10 @@ export default function InvoicesPage() {
                 setStatus(s);
                 pager.setPage(1);
               }}
-              className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-bold transition ${
                 status === s
-                  ? 'bg-brand-700 text-white'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'bg-slate-900 text-white shadow-sm'
+                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-100'
               }`}
             >
               {s ? s.replace('_', ' ') : 'ALL'}
@@ -81,10 +81,10 @@ export default function InvoicesPage() {
         </div>
 
         <div className="relative">
-          <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-4 top-3 h-4 w-4 text-brand-600" />
           <input
             type="text"
-            className="input-field pl-10"
+            className="w-full rounded-full border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-sm font-medium text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-100"
             placeholder="Search invoice #, quote #, customer, mobile, or site..."
             value={query}
             onChange={(e) => {

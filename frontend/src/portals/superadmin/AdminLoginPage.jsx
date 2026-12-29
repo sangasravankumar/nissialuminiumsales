@@ -34,20 +34,43 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 px-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-700/60 bg-white p-6 sm:p-8 shadow-2xl">
+    <div className="flex min-h-screen flex-col justify-between bg-gradient-to-b from-slate-900 via-brand-900 to-slate-950 sm:items-center sm:justify-center sm:p-4">
+      <div className="px-5 pb-6 pt-8 text-white sm:hidden">
         <div className="mb-4 flex items-center justify-between gap-2">
+          <LanguageSwitcher compact />
+          <SpeakButton
+            text={t('adminLoginVoiceHelp')}
+            className="!border-white/25 !bg-white/15 !text-white"
+          />
+        </div>
+        <div className="flex items-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
+            <ShieldCheck className="h-6 w-6 text-white" />
+          </div>
+          <div>
+            <h1 className="text-xl font-extrabold">{t('appName')}</h1>
+            <p className="text-xs font-medium text-blue-100">{t('adminLoginSub')}</p>
+          </div>
+        </div>
+      </div>
+
+      <div className="w-full max-w-md rounded-t-3xl bg-white p-6 shadow-2xl sm:rounded-3xl sm:border sm:border-slate-700/40 sm:p-8">
+        <div className="mb-4 hidden items-center justify-between gap-2 sm:flex">
           <LanguageSwitcher />
           <SpeakButton text={t('adminLoginVoiceHelp')} />
         </div>
 
-        <div className="mb-6 text-center">
+        <div className="mb-6 hidden text-center sm:block">
           <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-800 text-white shadow-md">
             <ShieldCheck className="h-7 w-7" />
           </div>
-          <h1 className="text-xl font-bold text-slate-900">{t('appName')}</h1>
-          <p className="mt-1 text-sm font-semibold text-brand-700">{t('adminLoginTitle')}</p>
+          <h1 className="text-xl font-extrabold text-slate-900">{t('appName')}</h1>
+          <p className="mt-1 text-sm font-bold text-brand-700">{t('adminLoginTitle')}</p>
           <p className="mt-0.5 text-xs text-slate-500">{t('adminLoginSub')}</p>
+        </div>
+
+        <div className="mb-4 sm:hidden">
+          <h2 className="text-lg font-extrabold text-slate-900">{t('adminLoginTitle')}</h2>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">

@@ -9,6 +9,7 @@ import {
   BarChart3,
   MessageCircle,
   Settings,
+  Plus,
 } from 'lucide-react';
 import PortalLayout from '../../components/common/PortalLayout';
 import GlobalSearchBar from '../../components/common/GlobalSearchBar';
@@ -30,9 +31,8 @@ const SHOP_NAV = [
 const MOBILE_QUICK_NAV = [
   { label: 'Home', shortTKey: 'navDashboard', to: '/shop/dashboard', icon: LayoutDashboard },
   { label: 'Customers', shortTKey: 'navCustomers', to: '/shop/customers', icon: Users },
-  { label: 'Estimates', shortTKey: 'navQuotations', to: '/shop/quotations', icon: FileText },
+  { label: 'Quote', shortTKey: 'quoteBtn', to: '/shop/quotations/new', icon: Plus, isCenterFab: true },
   { label: 'Bills', shortTKey: 'navInvoices', to: '/shop/invoices', icon: Receipt },
-  { label: 'Pay', shortTKey: 'navPayments', to: '/shop/payments', icon: CreditCard },
 ];
 
 export default function ShopShell({ children }) {

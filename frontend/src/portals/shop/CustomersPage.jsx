@@ -116,13 +116,13 @@ export default function CustomersPage() {
         </div>
       </div>
 
-      {/* Search Bar */}
-      <div className="card mb-5 p-3.5 sm:p-4">
+      {/* Search Bar (Zomato / Uber Pill Style) */}
+      <div className="mb-4">
         <div className="relative">
-          <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-slate-400" />
+          <Search className="absolute left-4 top-3 h-4 w-4 text-brand-600" />
           <input
             type="text"
-            className="input-field pl-10"
+            className="w-full rounded-full border border-slate-200 bg-white py-2.5 pl-11 pr-4 text-sm font-medium text-slate-900 shadow-sm placeholder:text-slate-400 focus:border-brand-600 focus:outline-none focus:ring-4 focus:ring-brand-100"
             placeholder="Search by name, mobile, WhatsApp, or site..."
             value={query}
             onChange={(e) => {
@@ -306,10 +306,11 @@ export default function CustomersPage() {
         </div>
       )}
 
-      {/* Register / Edit Customer Modal */}
+      {/* Register / Edit Customer Bottom-Sheet / Modal */}
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-3 sm:p-4">
-          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl sm:p-6">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-[2px] sm:items-center sm:p-4">
+          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-t-3xl bg-white p-5 shadow-2xl sm:rounded-2xl sm:p-6">
+            <div className="mx-auto mb-3 h-1.5 w-12 rounded-full bg-slate-200 sm:hidden" />
             <div className="mb-4 flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900">
                 {editingId ? 'Edit Customer' : 'Register New Customer'}

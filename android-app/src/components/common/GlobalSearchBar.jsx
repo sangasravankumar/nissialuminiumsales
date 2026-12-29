@@ -49,10 +49,10 @@ export default function GlobalSearchBar() {
   return (
     <div ref={wrapperRef} className="relative w-full md:w-72 lg:w-80">
       <div className="relative">
-        <Search className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+        <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-brand-600" />
         <input
           type="text"
-          className="input-field py-2 pl-9 pr-8 text-xs"
+          className="w-full rounded-full border border-slate-200 bg-slate-100/90 py-2 pl-10 pr-8 text-xs font-medium text-slate-900 placeholder:text-slate-500 transition focus:border-brand-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-100"
           placeholder={t('searchPlaceholder')}
           value={query}
           onFocus={() => results && setOpen(true)}
