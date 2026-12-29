@@ -5,6 +5,7 @@ import { App as CapApp } from '@capacitor/app';
 import { StatusBar, Style } from '@capacitor/status-bar';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { warmupBackend } from './api/axiosClient';
 
 const ShopLoginPage = lazy(() => import('./portals/shop/ShopLoginPage'));
@@ -77,9 +78,10 @@ function AndroidNativeBridge() {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <BrowserRouter>
+    <LanguageProvider>
+      <AuthProvider>
+        <ToastProvider>
+          <BrowserRouter>
           <AndroidNativeBridge />
           <Suspense fallback={<PageLoader />}>
             <Routes>
@@ -220,5 +222,6 @@ export default function App() {
         </BrowserRouter>
       </ToastProvider>
     </AuthProvider>
+  </LanguageProvider>
   );
 }

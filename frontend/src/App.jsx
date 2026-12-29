@@ -1,6 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 import AdminLoginPage from './portals/superadmin/AdminLoginPage';
 import AdminDashboardPage from './portals/superadmin/AdminDashboardPage';
@@ -41,9 +42,10 @@ function RequireRole({ role, allowMustChange = false, children }) {
 
 export default function App() {
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <BrowserRouter>
+    <LanguageProvider>
+      <AuthProvider>
+        <ToastProvider>
+          <BrowserRouter>
           <Routes>
             <Route path="/" element={<Navigate to="/shop/login" replace />} />
 
@@ -195,8 +197,9 @@ export default function App() {
 
             <Route path="*" element={<Navigate to="/shop/login" replace />} />
           </Routes>
-        </BrowserRouter>
-      </ToastProvider>
-    </AuthProvider>
+          </BrowserRouter>
+        </ToastProvider>
+      </AuthProvider>
+    </LanguageProvider>
   );
 }

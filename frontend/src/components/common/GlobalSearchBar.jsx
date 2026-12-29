@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { Search, Users, FileText, Receipt, CreditCard, X } from 'lucide-react';
 import { shopApi } from '../../api/services';
 import { formatINR } from '../../utils/format';
+import { useLanguage } from '../../context/LanguageContext';
 
 export default function GlobalSearchBar() {
+  const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState(null);
   const [open, setOpen] = useState(false);
@@ -51,7 +53,7 @@ export default function GlobalSearchBar() {
         <input
           type="text"
           className="input-field py-2 pl-9 pr-8 text-xs"
-          placeholder="Search customers, quotes, invoices..."
+          placeholder={t('searchPlaceholder')}
           value={query}
           onFocus={() => results && setOpen(true)}
           onChange={(e) => setQuery(e.target.value)}

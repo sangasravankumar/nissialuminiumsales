@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, UserPlus, Users, Phone, MapPin, FileText, X } from 'lucide-react';
+import { Search, UserPlus, Users, Phone, MapPin, FileText, MessageCircle, X } from 'lucide-react';
 import ShopShell from './ShopShell';
 import EmptyState from '../../components/common/EmptyState';
 import Pagination from '../../components/common/Pagination';
+import SpeakButton from '../../components/common/SpeakButton';
 import { useServerPagination } from '../../hooks/useServerPagination';
 import { shopApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 
 const EMPTY_FORM = {
   name: '',
@@ -29,6 +31,7 @@ export default function CustomersPage() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [saving, setSaving] = useState(false);
   const toast = useToast();
+  const { t } = useLanguage();
 
   const pager = useServerPagination(10);
 
@@ -100,14 +103,17 @@ export default function CustomersPage() {
     <ShopShell>
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Customers</h2>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">{t('customersTitle')}</h2>
           <p className="text-xs text-slate-500 sm:text-sm">
-            Search globally by name, mobile, WhatsApp number, or site name.
+            {t('customersSub')}
           </p>
         </div>
-        <button onClick={openCreate} className="btn-primary w-full sm:w-auto">
-          <UserPlus className="h-4 w-4" /> Register Customer
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <SpeakButton text={t('customersSub')} />
+          <button onClick={openCreate} className="btn-primary flex-1 sm:flex-initial">
+            <UserPlus className="h-4 w-4" /> {t('addCustomerBtn')}
+          </button>
+        </div>
       </div>
 
       {/* Search Bar */}
@@ -175,24 +181,41 @@ export default function CustomersPage() {
                   </div>
                 )}
 
+                <div className="grid grid-cols-2 gap-2">
+                  <a
+                    href={`tel:${c.mobile}`}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-300 bg-emerald-50 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    <Phone className="h-3.5 w-3.5" /> {t('callBtn')}
+                  </a>
+                  <a
+                    href={`https://wa.me/${(c.whatsappNumber || c.mobile || '').replace(/\D/g, '').length === 10 ? '91' + (c.whatsappNumber || c.mobile || '').replace(/\D/g, '') : (c.whatsappNumber || c.mobile || '').replace(/\D/g, '')}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-600 py-2 text-xs font-bold text-white hover:bg-emerald-700"
+                  >
+                    <MessageCircle className="h-3.5 w-3.5" /> {t('waBtn')}
+                  </a>
+                </div>
+
                 <div className="grid grid-cols-3 gap-2">
                   <Link
                     to={`/shop/customers/${c.id}`}
                     className="btn-secondary justify-center py-2 text-xs"
                   >
-                    History
+                    {t('historyBtn')}
                   </Link>
                   <Link
                     to={`/shop/quotations/new?customerId=${c.id}`}
                     className="btn-primary justify-center py-2 text-xs"
                   >
-                    <FileText className="h-3.5 w-3.5" /> Quote
+                    <FileText className="h-3.5 w-3.5" /> {t('quoteBtn')}
                   </Link>
                   <button
                     onClick={() => openEdit(c)}
                     className="btn-secondary justify-center py-2 text-xs"
                   >
-                    Edit
+                    {t('editBtn')}
                   </button>
                 </div>
               </div>

@@ -12,32 +12,34 @@ import {
 } from 'lucide-react';
 import PortalLayout from '../../components/common/PortalLayout';
 import GlobalSearchBar from '../../components/common/GlobalSearchBar';
+import { useLanguage } from '../../context/LanguageContext';
 
 const SHOP_NAV = [
-  { label: 'Dashboard', to: '/shop/dashboard', icon: LayoutDashboard },
-  { label: 'Customers', to: '/shop/customers', icon: Users },
-  { label: 'Quotations', to: '/shop/quotations', icon: FileText },
-  { label: 'Invoices', to: '/shop/invoices', icon: Receipt },
-  { label: 'Payments', to: '/shop/payments', icon: CreditCard },
-  { label: 'Outstanding Payments', to: '/shop/outstanding', icon: AlertCircle },
-  { label: 'WhatsApp Logs', to: '/shop/whatsapp', icon: MessageCircle },
-  { label: 'Customer Feedback', to: '/shop/feedback', icon: Star },
-  { label: 'Reports', to: '/shop/reports', icon: BarChart3 },
-  { label: 'Settings & Backup', to: '/shop/settings', icon: Settings },
+  { label: 'Home', tKey: 'navDashboard', to: '/shop/dashboard', icon: LayoutDashboard },
+  { label: 'Customers', tKey: 'navCustomers', to: '/shop/customers', icon: Users },
+  { label: 'Estimates', tKey: 'navQuotations', to: '/shop/quotations', icon: FileText },
+  { label: 'Bills', tKey: 'navInvoices', to: '/shop/invoices', icon: Receipt },
+  { label: 'Cash Paid', tKey: 'navPayments', to: '/shop/payments', icon: CreditCard },
+  { label: 'Pending Money', tKey: 'navOutstanding', to: '/shop/outstanding', icon: AlertCircle },
+  { label: 'WhatsApp', tKey: 'navWhatsapp', to: '/shop/whatsapp', icon: MessageCircle },
+  { label: 'Ratings', tKey: 'navFeedback', to: '/shop/feedback', icon: Star },
+  { label: 'Reports', tKey: 'navReports', to: '/shop/reports', icon: BarChart3 },
+  { label: 'Settings', tKey: 'navSettings', to: '/shop/settings', icon: Settings },
 ];
 
 const MOBILE_QUICK_NAV = [
-  { label: 'Dashboard', shortLabel: 'Home', to: '/shop/dashboard', icon: LayoutDashboard },
-  { label: 'Customers', shortLabel: 'Clients', to: '/shop/customers', icon: Users },
-  { label: 'Quotations', shortLabel: 'Quotes', to: '/shop/quotations', icon: FileText },
-  { label: 'Invoices', shortLabel: 'Invoices', to: '/shop/invoices', icon: Receipt },
-  { label: 'Payments', shortLabel: 'Pay', to: '/shop/payments', icon: CreditCard },
+  { label: 'Home', shortTKey: 'navDashboard', to: '/shop/dashboard', icon: LayoutDashboard },
+  { label: 'Customers', shortTKey: 'navCustomers', to: '/shop/customers', icon: Users },
+  { label: 'Estimates', shortTKey: 'navQuotations', to: '/shop/quotations', icon: FileText },
+  { label: 'Bills', shortTKey: 'navInvoices', to: '/shop/invoices', icon: Receipt },
+  { label: 'Pay', shortTKey: 'navPayments', to: '/shop/payments', icon: CreditCard },
 ];
 
 export default function ShopShell({ children }) {
+  const { t } = useLanguage();
   return (
     <PortalLayout
-      title="Shop Owner Portal"
+      title={t('shopPortal')}
       navItems={SHOP_NAV}
       mobileQuickNav={MOBILE_QUICK_NAV}
       loginPath="/shop/login"

@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AlertCircle, IndianRupee, Receipt, CheckCircle2 } from 'lucide-react';
+import { AlertCircle, IndianRupee, Receipt, CheckCircle2, Phone } from 'lucide-react';
 import ShopShell from './ShopShell';
 import StatCard from '../../components/common/StatCard';
 import StatusBadge from '../../components/common/StatusBadge';
 import EmptyState from '../../components/common/EmptyState';
 import Pagination from '../../components/common/Pagination';
+import SpeakButton from '../../components/common/SpeakButton';
 import { usePagination } from '../../hooks/usePagination';
 import RecordPaymentModal from '../../components/payment/RecordPaymentModal';
 import { shopApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { formatDate, formatINR } from '../../utils/format';
 
 export default function OutstandingPaymentsPage() {
@@ -18,6 +20,7 @@ export default function OutstandingPaymentsPage() {
   const [loading, setLoading] = useState(true);
   const [payTarget, setPayTarget] = useState(null);
   const toast = useToast();
+  const { t } = useLanguage();
 
   const pager = usePagination(summary?.customers || [], 5);
 
@@ -39,11 +42,18 @@ export default function OutstandingPaymentsPage() {
 
   return (
     <ShopShell>
-      <div className="mb-5">
-        <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Outstanding Payments</h2>
-        <p className="text-xs text-slate-500 sm:text-sm">
-          Track customer-wise pending balances and record partial or final settlements.
-        </p>
+      <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">{t('actionPendingMoney')}</h2>
+          <p className="text-xs text-slate-500 sm:text-sm">
+            {t('actionPendingMoneySub')}
+          </p>
+        </div>
+        {summary && (
+          <SpeakButton
+            text={`${t('actionPendingMoney')}: ${summary.totalPendingInvoices} bills, ${Math.round(Number(summary.totalOutstandingAmount || 0))} rupees`}
+          />
+        )}
       </div>
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3">
@@ -93,9 +103,17 @@ export default function OutstandingPaymentsPage() {
                     {cust.customerMobile} {cust.siteName ? `• ${cust.siteName}` : ''}
                   </p>
                 </div>
-                <div className="text-right">
-                  <p className="text-[11px] text-slate-500">Total Pending</p>
-                  <p className="text-base font-bold text-red-700 sm:text-lg">{formatINR(cust.totalPendingBalance)}</p>
+                <div className="flex items-center gap-2">
+                  <a
+                    href={`tel:${cust.customerMobile}`}
+                    className="inline-flex items-center gap-1 rounded-lg border border-emerald-300 bg-emerald-50 px-2.5 py-1.5 text-xs font-bold text-emerald-800 hover:bg-emerald-100"
+                  >
+                    <Phone className="h-3.5 w-3.5" /> {t('callBtn')}
+                  </a>
+                  <div className="text-right">
+                    <p className="text-[11px] text-slate-500">{t('pendingMoney')}</p>
+                    <p className="text-base font-bold text-red-700 sm:text-lg">{formatINR(cust.totalPendingBalance)}</p>
+                  </div>
                 </div>
               </div>
 

@@ -14,9 +14,11 @@ import {
 } from 'lucide-react';
 import ShopShell from './ShopShell';
 import StatusBadge from '../../components/common/StatusBadge';
+import SpeakButton from '../../components/common/SpeakButton';
 import { shopApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { formatDate, formatINR } from '../../utils/format';
 import { handleWhatsAppDispatchResult } from '../../utils/whatsappDispatch';
 
@@ -33,6 +35,7 @@ export default function QuotationDetailPage() {
 
   const navigate = useNavigate();
   const toast = useToast();
+  const { t } = useLanguage();
 
   const loadQuotation = async () => {
     setLoading(true);
@@ -161,45 +164,65 @@ export default function QuotationDetailPage() {
 
         {q && (
           <div className="flex flex-wrap gap-2">
+            <SpeakButton
+              text={`${q.customerName}. ${formatINR(q.grandTotal)}.`}
+              label={t('readAmount')}
+            />
             <button onClick={handlePreviewPdf} className="btn-secondary">
-              <Eye className="h-4 w-4" /> Preview PDF
+              <Eye className="h-4 w-4" /> {t('previewPdf')}
             </button>
             <button onClick={handleDownloadPdf} className="btn-secondary">
-              <Download className="h-4 w-4" /> Download PDF
+              <Download className="h-4 w-4" /> {t('downloadPdf')}
             </button>
             {q.status !== 'REJECTED' && q.status !== 'EXPIRED' && (
               <button
                 onClick={handleWhatsAppShare}
                 disabled={acting}
-                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+                className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
               >
-                <MessageCircle className="h-4 w-4" /> Send via WhatsApp
+                <MessageCircle className="h-4 w-4" /> {t('sendWhatsApp')}
               </button>
             )}
             {canModify && (
               <>
                 <Link to={`/shop/quotations/${q.id}/edit`} className="btn-secondary">
-                  <Pencil className="h-4 w-4" /> Edit
+                  <Pencil className="h-4 w-4" /> {t('editBtn')}
                 </Link>
                 <button
                   onClick={handleAccept}
                   disabled={acting}
                   className="btn-primary bg-emerald-700 hover:bg-emerald-800"
                 >
-                  <CheckCircle2 className="h-4 w-4" /> Mark Accepted
+                  <CheckCircle2 className="h-4 w-4" /> {t('markAccepted')}
                 </button>
                 <button
                   onClick={() => setRejectModal(true)}
                   disabled={acting}
                   className="inline-flex items-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm font-semibold text-red-700 hover:bg-red-100"
                 >
-                  <XCircle className="h-4 w-4" /> Reject
+                  <XCircle className="h-4 w-4" /> {t('reject')}
                 </button>
               </>
             )}
           </div>
         )}
       </div>
+
+      {/* Simple 4-Step Visual Progress Guide */}
+      {q && (
+        <div className="mb-5 grid grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 text-center text-[11px] font-bold sm:gap-2 sm:p-3 sm:text-xs">
+          <div className="rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-800">✅ {t('stepMade')}</div>
+          <div className={`rounded-lg px-2 py-1.5 ${q.whatsappSentAt || q.status === 'SENT' || q.status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+            {q.whatsappSentAt || q.status === 'SENT' || q.status === 'ACCEPTED' ? '✅' : '2.'} {t('stepSent').replace(/^2\.\s*/, '')}
+          </div>
+          <div className={`rounded-lg px-2 py-1.5 ${q.status === 'ACCEPTED' ? 'bg-emerald-50 text-emerald-800' : q.status === 'REJECTED' ? 'bg-red-50 text-red-700' : 'bg-slate-100 text-slate-500'}`}>
+            {q.status === 'ACCEPTED' ? '✅' : q.status === 'REJECTED' ? '❌' : '3.'} {t('stepAgreed').replace(/^3\.\s*/, '')}
+          </div>
+          <div className={`rounded-lg px-2 py-1.5 ${q.invoiceId ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+            {q.invoiceId ? '✅' : '4.'} {t('stepBilled').replace(/^4\.\s*/, '')}
+          </div>
+        </div>
+      )}
 
       {loading ? (
         <div className="card p-10 text-center text-sm text-slate-500">Loading quotation...</div>

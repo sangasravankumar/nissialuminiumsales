@@ -3,10 +3,12 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Download, Eye, MessageCircle, FileText, CreditCard, CheckCircle2, Star, X } from 'lucide-react';
 import ShopShell from './ShopShell';
 import StatusBadge from '../../components/common/StatusBadge';
+import SpeakButton from '../../components/common/SpeakButton';
 import RecordPaymentModal from '../../components/payment/RecordPaymentModal';
 import { shopApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
 import { useToast } from '../../context/ToastContext';
+import { useLanguage } from '../../context/LanguageContext';
 import { formatDate, formatINR } from '../../utils/format';
 import { handleWhatsAppDispatchResult } from '../../utils/whatsappDispatch';
 import { saveOrShareFileBlob } from '../../utils/mobileActions';
@@ -19,6 +21,7 @@ export default function InvoiceDetailPage() {
   const [pdfPreviewUrl, setPdfPreviewUrl] = useState(null);
   const [payModalOpen, setPayModalOpen] = useState(false);
   const toast = useToast();
+  const { t } = useLanguage();
 
   const loadInvoice = async () => {
     setLoading(true);
@@ -140,32 +143,36 @@ export default function InvoiceDetailPage() {
 
         {inv && (
           <div className="flex flex-wrap gap-2">
+            <SpeakButton
+              text={`${inv.customerName}. Total ${Math.round(Number(inv.grandTotal || 0))} rupees. Received ${Math.round(Number(inv.amountReceived || 0))} rupees. Pending ${Math.round(Number(inv.remainingBalance || 0))} rupees.`}
+              label={t('readAmount')}
+            />
             {inv.paymentStatus !== 'FULLY_PAID' && Number(inv.remainingBalance) > 0 && (
               <button
                 onClick={() => setPayModalOpen(true)}
                 className="btn-primary bg-emerald-700 hover:bg-emerald-800"
               >
-                <CreditCard className="h-4 w-4" /> Add Payment
+                <CreditCard className="h-4 w-4" /> {t('addPayment')}
               </button>
             )}
             <Link to={`/shop/quotations/${inv.quotationId}`} className="btn-secondary">
-              <FileText className="h-4 w-4" /> Quotation
+              <FileText className="h-4 w-4" /> {t('navQuotations')}
             </Link>
             <button onClick={handlePreviewPdf} className="btn-secondary">
-              <Eye className="h-4 w-4" /> Preview PDF
+              <Eye className="h-4 w-4" /> {t('previewPdf')}
             </button>
             <button onClick={handleDownloadPdf} className="btn-secondary">
-              <Download className="h-4 w-4" /> Download PDF
+              <Download className="h-4 w-4" /> {t('downloadPdf')}
             </button>
             <button
               onClick={handleShareWhatsApp}
-              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-emerald-700"
+              className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-emerald-700"
             >
-              <MessageCircle className="h-4 w-4" /> Send Invoice
+              <MessageCircle className="h-4 w-4" /> {t('sendWhatsApp')}
             </button>
             {!inv.workCompleted && (
               <button onClick={handleCompleteWork} className="btn-secondary">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> Mark Work Completed
+                <CheckCircle2 className="h-4 w-4 text-emerald-600" /> {t('markWorkDone')}
               </button>
             )}
             {inv.workCompleted && inv.paymentStatus === 'FULLY_PAID' && (
@@ -173,12 +180,28 @@ export default function InvoiceDetailPage() {
                 onClick={handleSendFeedbackLink}
                 className="btn-primary bg-indigo-700 hover:bg-indigo-800"
               >
-                <Star className="h-4 w-4" /> Send Feedback Link
+                <Star className="h-4 w-4" /> {t('sendFeedback')}
               </button>
             )}
           </div>
         )}
       </div>
+
+      {/* Simple Visual Progress Bar */}
+      {inv && (
+        <div className="mb-5 grid grid-cols-4 gap-1.5 rounded-xl border border-slate-200 bg-white p-2 text-center text-[11px] font-bold sm:gap-2 sm:p-3 sm:text-xs">
+          <div className="rounded-lg bg-emerald-50 px-2 py-1.5 text-emerald-800">✅ {t('stepBilled').replace(/^4\.\s*/, '')}</div>
+          <div className={`rounded-lg px-2 py-1.5 ${inv.whatsappSentAt ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+            {inv.whatsappSentAt ? '✅' : '2.'} {t('sendWhatsApp')}
+          </div>
+          <div className={`rounded-lg px-2 py-1.5 ${inv.workCompleted ? 'bg-emerald-50 text-emerald-800' : 'bg-slate-100 text-slate-500'}`}>
+            {inv.workCompleted ? '✅' : '3.'} {t('markWorkDone')}
+          </div>
+          <div className={`rounded-lg px-2 py-1.5 ${inv.paymentStatus === 'FULLY_PAID' ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+            {inv.paymentStatus === 'FULLY_PAID' ? '✅' : '⏳'} {t('stepPaid').replace(/^4\.\s*/, '')}
+          </div>
+        </div>
+      )}
 
       {loading ? (
         <div className="card p-10 text-center text-sm text-slate-500">Loading invoice...</div>
