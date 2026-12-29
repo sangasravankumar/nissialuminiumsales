@@ -118,10 +118,7 @@ export default function AdminDashboardPage() {
     <PortalLayout title="Super Admin Portal" navItems={ADMIN_NAV} loginPath="/admin/login">
       <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Super Admin Overview</h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            Manage registered shops, credentials, access, and business sales.
-          </p>
+          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Registered Shops</h2>
         </div>
         <button onClick={() => setShowCreateModal(true)} className="btn-primary w-full sm:w-auto">
           <Plus className="h-4 w-4" /> Create Shop Owner Account
@@ -129,15 +126,13 @@ export default function AdminDashboardPage() {
       </div>
 
       {loading ? (
-        <div className="card p-10 text-center text-sm text-slate-500">Loading Super Admin metrics...</div>
+        <div className="card p-10 text-center text-sm text-slate-500">Loading...</div>
       ) : (
         <>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-3 xl:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             <StatCard title="Total Shops" value={dashboard?.totalShops ?? 0} icon={Store} accent="blue" />
             <StatCard title="Active Shops" value={dashboard?.activeShops ?? 0} icon={CheckCircle2} accent="emerald" />
-            <StatCard title="Inactive Shops" value={dashboard?.inactiveShops ?? 0} icon={XCircle} accent="red" />
             <StatCard title="Total Quotes" value={dashboard?.totalQuotations ?? 0} icon={FileText} accent="indigo" />
-            <StatCard title="Total Invoices" value={dashboard?.totalInvoices ?? 0} icon={Receipt} accent="blue" />
             <StatCard
               title="Accepted Sales"
               value={formatINR(dashboard?.overallBusinessSales)}

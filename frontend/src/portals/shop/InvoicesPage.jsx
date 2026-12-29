@@ -48,15 +48,10 @@ export default function InvoicesPage() {
 
   return (
     <ShopShell>
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Invoices</h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            View generated invoices, download PDFs, and track remaining balances.
-          </p>
-        </div>
-        <Link to="/shop/quotations" className="btn-secondary w-full sm:w-auto">
-          From Accepted Quotation
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">Invoices</h2>
+        <Link to="/shop/quotations" className="btn-secondary text-xs sm:text-sm">
+          From Quote
         </Link>
       </div>
 

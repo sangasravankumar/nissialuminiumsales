@@ -9,7 +9,6 @@ import {
   BarChart3,
   MessageCircle,
   Settings,
-  Plus,
 } from 'lucide-react';
 import PortalLayout from '../../components/common/PortalLayout';
 import GlobalSearchBar from '../../components/common/GlobalSearchBar';
@@ -28,10 +27,11 @@ const SHOP_NAV = [
   { label: 'Settings', tKey: 'navSettings', to: '/shop/settings', icon: Settings },
 ];
 
+// Exactly 4 primary icons for clean, uncluttered mobile bottom navigation
 const MOBILE_QUICK_NAV = [
   { label: 'Home', shortTKey: 'navDashboard', to: '/shop/dashboard', icon: LayoutDashboard },
   { label: 'Customers', shortTKey: 'navCustomers', to: '/shop/customers', icon: Users },
-  { label: 'Quote', shortTKey: 'quoteBtn', to: '/shop/quotations/new', icon: Plus, isCenterFab: true },
+  { label: 'Estimates', shortTKey: 'navQuotations', to: '/shop/quotations', icon: FileText },
   { label: 'Bills', shortTKey: 'navInvoices', to: '/shop/invoices', icon: Receipt },
 ];
 

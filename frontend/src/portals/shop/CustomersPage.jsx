@@ -101,16 +101,11 @@ export default function CustomersPage() {
 
   return (
     <ShopShell>
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">{t('customersTitle')}</h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            {t('customersSub')}
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">{t('customersTitle')}</h2>
+        <div className="flex items-center gap-2">
           <SpeakButton text={t('customersSub')} />
-          <button onClick={openCreate} className="btn-primary flex-1 sm:flex-initial">
+          <button onClick={openCreate} className="btn-primary">
             <UserPlus className="h-4 w-4" /> {t('addCustomerBtn')}
           </button>
         </div>

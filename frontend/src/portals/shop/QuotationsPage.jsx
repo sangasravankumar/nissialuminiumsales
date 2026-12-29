@@ -48,14 +48,9 @@ export default function QuotationsPage() {
 
   return (
     <ShopShell>
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Quotations</h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            Create, preview PDFs, share on WhatsApp, and track customer responses.
-          </p>
-        </div>
-        <Link to="/shop/quotations/new" className="btn-primary w-full sm:w-auto">
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">Quotations</h2>
+        <Link to="/shop/quotations/new" className="btn-primary">
           <Plus className="h-4 w-4" /> New Quotation
         </Link>
       </div>

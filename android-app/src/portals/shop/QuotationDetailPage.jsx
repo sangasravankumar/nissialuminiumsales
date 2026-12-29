@@ -223,23 +223,14 @@ export default function QuotationDetailPage() {
       {loading ? (
         <div className="card p-10 text-center text-sm text-slate-500">Loading quotation...</div>
       ) : q ? (
-        <div className="space-y-6">
-          {/* Status / Public Link Banner */}
-          <div className="card flex flex-wrap items-center justify-between gap-3 bg-brand-50/50 p-4">
-            <div className="text-xs text-slate-700">
-              <span className="font-semibold text-brand-900">Customer Review Link:</span>{' '}
-              <a
-                href={q.publicReviewUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="text-brand-700 underline break-all"
-              >
-                {q.publicReviewUrl}
-              </a>
-              {q.whatsappSentAt && (
-                <span className="ml-3 text-emerald-700 font-medium">
-                  • WhatsApp sent {formatDate(q.whatsappSentAt)}
-                </span>
+        <div className="space-y-5">
+          {/* Clean Share / Status Row */}
+          <div className="card flex flex-wrap items-center justify-between gap-3 bg-brand-50/40 p-3.5 sm:p-4">
+            <div className="text-xs font-semibold text-slate-700">
+              {q.whatsappSentAt ? (
+                <span className="text-emerald-700">✅ WhatsApp sent on {formatDate(q.whatsappSentAt)}</span>
+              ) : (
+                <span>📤 Tap <strong>{t('sendWhatsApp')}</strong> to send this quote</span>
               )}
             </div>
             <button onClick={copyReviewLink} className="btn-secondary px-3 py-1.5 text-xs">

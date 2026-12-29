@@ -81,15 +81,10 @@ export default function PaymentsPage() {
 
   return (
     <ShopShell>
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-bold text-slate-900 sm:text-xl">Payments History</h2>
-          <p className="text-xs text-slate-500 sm:text-sm">
-            Immutable transaction ledger for advance, partial, and final payments.
-          </p>
-        </div>
-        <Link to="/shop/outstanding" className="btn-primary w-full sm:w-auto">
-          Record Against Pending Invoice
+      <div className="mb-4 flex items-center justify-between gap-3">
+        <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">Payments</h2>
+        <Link to="/shop/outstanding" className="btn-primary text-xs sm:text-sm">
+          + Record Payment
         </Link>
       </div>
 

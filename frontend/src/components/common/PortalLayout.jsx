@@ -114,63 +114,37 @@ export default function PortalLayout({ title, navItems, mobileQuickNav = [], chi
           </div>
         </header>
 
-        <main className={`flex-1 p-3.5 sm:p-6 ${mobileQuickNav.length > 0 ? 'pb-28 md:pb-6' : ''}`}>
+        <main className={`flex-1 p-3.5 sm:p-6 ${mobileQuickNav.length > 0 ? 'pb-24 md:pb-6' : ''}`}>
           {children}
         </main>
       </div>
 
-      {/* Rapido / Zomato / PhonePe-style Mobile Bottom Navigation with Elevated Center CTA */}
+      {/* Clean 4-Icon Mobile Bottom Navigation Bar */}
       {mobileQuickNav.length > 0 && (
-        <nav className="fixed inset-x-0 bottom-0 z-20 flex items-end justify-around rounded-t-2xl border-t border-slate-200/80 bg-white/95 px-2 pb-2 pt-1.5 backdrop-blur-md shadow-[0_-6px_24px_rgba(15,23,42,0.08)] md:hidden">
-          {mobileQuickNav.map((item) => {
+        <nav className="fixed inset-x-0 bottom-0 z-20 grid grid-cols-4 rounded-t-2xl border-t border-slate-200/80 bg-white/95 px-2 py-1.5 backdrop-blur-md shadow-[0_-6px_24px_rgba(15,23,42,0.08)] md:hidden">
+          {mobileQuickNav.slice(0, 4).map((item) => {
             const label = item.shortTKey ? t(item.shortTKey) : (item.shortLabel || item.label);
-            if (item.isCenterFab) {
-              return (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className="-mt-6 flex flex-col items-center gap-1"
-                >
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-700/35 ring-4 ring-white transition active:scale-95">
-                    <item.icon className="h-6 w-6" />
-                  </span>
-                  <span className="max-w-[66px] truncate text-[10px] font-extrabold text-brand-800">
-                    {label}
-                  </span>
-                </NavLink>
-              );
-            }
             return (
               <NavLink
                 key={item.to}
                 to={item.to}
                 className={({ isActive }) =>
-                  `flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-bold transition ${
+                  `flex flex-col items-center justify-center gap-0.5 rounded-xl py-1.5 text-[11px] font-bold transition ${
                     isActive ? 'text-brand-700' : 'text-slate-500 hover:text-slate-800'
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <span className={`rounded-lg p-1 ${isActive ? 'bg-brand-50' : ''}`}>
+                    <span className={`rounded-xl px-3 py-1 transition ${isActive ? 'bg-brand-50' : ''}`}>
                       <item.icon className="h-5 w-5" />
                     </span>
-                    <span className="max-w-[58px] truncate">{label}</span>
+                    <span className="max-w-[74px] truncate">{label}</span>
                   </>
                 )}
               </NavLink>
             );
           })}
-          <button
-            type="button"
-            onClick={() => setSidebarOpen(true)}
-            className="flex flex-col items-center gap-0.5 rounded-xl px-2.5 py-1 text-[10px] font-bold text-slate-500 hover:text-slate-800"
-          >
-            <span className="rounded-lg p-1">
-              <Menu className="h-5 w-5" />
-            </span>
-            <span>{t('navMore')}</span>
-          </button>
         </nav>
       )}
     </div>
