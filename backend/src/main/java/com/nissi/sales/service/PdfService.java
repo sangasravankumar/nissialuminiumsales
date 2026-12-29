@@ -13,12 +13,14 @@ import org.thymeleaf.context.Context;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
+import java.util.Base64;
 import java.util.Locale;
 
 @Service
@@ -28,11 +30,23 @@ public class PdfService {
 
     private final TemplateEngine templateEngine;
     private final Path storageRoot;
+    private final String logoDataUri;
 
     public PdfService(TemplateEngine templateEngine,
                       @Value("${app.storage.root-dir:./storage}") String storageRootDir) {
         this.templateEngine = templateEngine;
         this.storageRoot = Paths.get(storageRootDir).toAbsolutePath().normalize();
+        this.logoDataUri = loadLogoDataUri();
+    }
+
+    private String loadLogoDataUri() {
+        try (InputStream is = PdfService.class.getResourceAsStream("/static/logo.png")) {
+            if (is == null) return "";
+            byte[] bytes = is.readAllBytes();
+            return "data:image/png;base64," + Base64.getEncoder().encodeToString(bytes);
+        } catch (IOException ex) {
+            return "";
+        }
     }
 
     public byte[] renderQuotationPdfBytes(Quotation quotation) {
@@ -40,6 +54,7 @@ public class PdfService {
         context.setVariable("q", quotation);
         context.setVariable("shop", quotation.getShop());
         context.setVariable("customer", quotation.getCustomer());
+        context.setVariable("logoDataUri", logoDataUri);
         context.setVariable("formattedDate", quotation.getQuotationDate().format(DATE_FMT));
         context.setVariable("validUntil", quotation.getValidUntil() != null
                 ? quotation.getValidUntil().format(DATE_FMT) : "-");
@@ -82,6 +97,7 @@ public class PdfService {
         context.setVariable("inv", invoice);
         context.setVariable("shop", invoice.getShop());
         context.setVariable("customer", invoice.getCustomer());
+        context.setVariable("logoDataUri", logoDataUri);
         context.setVariable("formattedDate", invoice.getInvoiceDate().format(DATE_FMT));
         context.setVariable("formattedDueDate", invoice.getDueDate() != null
                 ? invoice.getDueDate().format(DATE_FMT) : "-");
@@ -127,6 +143,7 @@ public class PdfService {
         context.setVariable("inv", payment.getInvoice());
         context.setVariable("shop", payment.getShop());
         context.setVariable("customer", payment.getCustomer());
+        context.setVariable("logoDataUri", logoDataUri);
         context.setVariable("formattedDate", payment.getPaymentDate().format(DATE_FMT));
         context.setVariable("currencyFmt", new CurrencyFormatter());
 

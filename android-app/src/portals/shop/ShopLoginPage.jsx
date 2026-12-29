@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Building2, Phone, Lock, X } from 'lucide-react';
+import { Phone, Lock, X } from 'lucide-react';
 import { authApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
 import { useAuth } from '../../context/AuthContext';
@@ -75,9 +75,11 @@ export default function ShopLoginPage() {
           />
         </div>
         <div className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/15 backdrop-blur-sm">
-            <Building2 className="h-6 w-6 text-white" />
-          </div>
+          <img
+            src="/logo-192.png"
+            alt="Nissi Aluminium Works"
+            className="h-14 w-14 rounded-2xl object-cover shadow-lg ring-2 ring-white/25"
+          />
           <div>
             <h1 className="text-xl font-extrabold">{t('appName')}</h1>
             <p className="text-xs font-medium text-blue-100">{t('shopLoginSub')}</p>
@@ -92,9 +94,11 @@ export default function ShopLoginPage() {
         </div>
 
         <div className="mb-6 hidden text-center sm:block">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 text-white shadow-md">
-            <Building2 className="h-7 w-7" />
-          </div>
+          <img
+            src="/logo-192.png"
+            alt="Nissi Aluminium Works"
+            className="mx-auto mb-3 h-16 w-16 rounded-2xl object-cover shadow-md"
+          />
           <h1 className="text-xl font-extrabold text-slate-900">{t('appName')}</h1>
           <p className="mt-1 text-sm font-bold text-brand-700">{t('shopLoginTitle')}</p>
           <p className="mt-0.5 text-xs text-slate-500">{t('shopLoginSub')}</p>

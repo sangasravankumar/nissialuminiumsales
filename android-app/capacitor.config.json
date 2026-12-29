@@ -13,12 +13,12 @@
   "plugins": {
     "SplashScreen": {
       "launchShowDuration": 600,
-      "backgroundColor": "#1e40af",
+      "backgroundColor": "#0f2a5b",
       "showSpinner": false
     },
     "StatusBar": {
       "style": "LIGHT",
-      "backgroundColor": "#1e40af"
+      "backgroundColor": "#0f2a5b"
     }
   }
 }

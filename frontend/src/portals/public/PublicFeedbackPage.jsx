@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Building2, Star, CheckCircle2 } from 'lucide-react';
+import { Star, CheckCircle2 } from 'lucide-react';
 import { publicApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
 import { useToast } from '../../context/ToastContext';
@@ -114,9 +114,11 @@ export default function PublicFeedbackPage() {
       <div className="mx-auto max-w-xl space-y-5">
         <div className="card overflow-hidden">
           <div className="bg-brand-900 px-6 py-5 text-white flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10">
-              <Building2 className="h-6 w-6" />
-            </div>
+            <img
+              src="/logo-192.png"
+              alt="Nissi Aluminium Works"
+              className="h-11 w-11 rounded-xl object-cover shadow-sm"
+            />
             <div>
               <h1 className="text-lg font-bold">{info.shopName}</h1>
               <p className="text-xs text-blue-100">{info.shopTagline} • Customer Service Rating</p>

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Menu, X, LogOut, Building2 } from 'lucide-react';
+import { Menu, X, LogOut } from 'lucide-react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { useLanguage } from '../../context/LanguageContext';
@@ -32,9 +32,11 @@ export default function PortalLayout({ title, navItems, mobileQuickNav = [], chi
       >
         <div className="flex h-16 items-center justify-between border-b border-slate-100 px-5">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 text-white shadow-md">
-              <Building2 className="h-5 w-5" />
-            </div>
+            <img
+              src="/logo-192.png"
+              alt="Nissi Aluminium"
+              className="h-10 w-10 rounded-xl object-cover shadow-md"
+            />
             <div>
               <p className="text-sm font-extrabold leading-tight text-slate-900">Nissi Aluminium</p>
               <p className="text-[11px] font-semibold text-brand-700">{title}</p>

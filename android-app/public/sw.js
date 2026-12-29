@@ -1,5 +1,5 @@
-const CACHE_NAME = 'nissi-sales-android-v1';
-const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'nissi-sales-android-v2';
+const SHELL_URLS = ['/', '/index.html', '/manifest.webmanifest', '/logo-192.png', '/logo.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

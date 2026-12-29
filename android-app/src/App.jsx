@@ -56,7 +56,7 @@ function AndroidNativeBridge() {
 
     if (!Capacitor.isNativePlatform()) return;
 
-    StatusBar.setBackgroundColor({ color: '#1e40af' }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: '#0f2a5b' }).catch(() => {});
     StatusBar.setStyle({ style: Style.Light }).catch(() => {});
 
     const listenerPromise = CapApp.addListener('backButton', ({ canGoBack }) => {

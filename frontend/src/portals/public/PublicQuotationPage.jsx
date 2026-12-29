@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { CheckCircle2, XCircle, Download, Building2 } from 'lucide-react';
+import { CheckCircle2, XCircle, Download } from 'lucide-react';
 import StatusBadge from '../../components/common/StatusBadge';
 import { publicApi } from '../../api/services';
 import { extractErrorMessage } from '../../api/axiosClient';
@@ -77,9 +77,11 @@ export default function PublicQuotationPage() {
         <div className="card overflow-hidden">
           <div className="bg-brand-900 px-6 py-5 text-white flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10">
-                <Building2 className="h-5 w-5" />
-              </div>
+              <img
+                src="/logo-192.png"
+                alt="Nissi Aluminium Works"
+                className="h-11 w-11 rounded-xl object-cover shadow-sm"
+              />
               <div>
                 <h1 className="text-lg font-bold">{q.shopName}</h1>
                 <p className="text-xs text-blue-100">{q.shopTagline} • {q.shopMobile}</p>
