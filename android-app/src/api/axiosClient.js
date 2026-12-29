@@ -14,7 +14,7 @@ const API_BASE_URL = resolveApiBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE_URL,
-  timeout: 35000,
+  timeout: 90000,
   headers: {
     'Content-Type': 'application/json',
   },
@@ -81,16 +81,20 @@ api.interceptors.response.use(
   async (error) => {
     const cfg = error?.config;
     const status = error?.response?.status;
+    const method = (cfg?.method || 'get').toLowerCase();
+    const url = cfg?.url || '';
+    const isIdempotentLogin = url.startsWith('/auth/shop/login') || url.startsWith('/auth/admin/login');
+    const retries = cfg?.__retryCount || 0;
 
-    // Auto-retry once on cold-start 502/503/network drop for idempotent GET requests
+    // Auto-retry up to 2 times on Render cold-start 502/503/504 or proxy network drops
     if (
       cfg &&
-      (cfg.method || 'get').toLowerCase() === 'get' &&
-      !cfg.__retriedOnce &&
+      (method === 'get' || isIdempotentLogin) &&
+      retries < 2 &&
       (!status || status === 502 || status === 503 || status === 504)
     ) {
-      cfg.__retriedOnce = true;
-      await new Promise((r) => setTimeout(r, 1200));
+      cfg.__retryCount = retries + 1;
+      await new Promise((r) => setTimeout(r, 2500));
       return api.request(cfg);
     }
 
@@ -108,6 +112,9 @@ export const extractErrorMessage = (error, fallback = 'Something went wrong') =>
   if (data?.fieldErrors) {
     const firstField = Object.values(data.fieldErrors)[0];
     if (firstField) return firstField;
+  }
+  if (!error?.response && (error?.message === 'Network Error' || error?.code === 'ECONNABORTED')) {
+    return 'Server is waking up or unreachable. Please check internet and try again in 20 seconds.';
   }
   return data?.message || error?.message || fallback;
 };
