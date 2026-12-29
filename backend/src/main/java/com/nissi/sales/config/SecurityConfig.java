@@ -19,7 +19,9 @@ import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.Arrays;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
@@ -32,10 +34,17 @@ public class SecurityConfig {
     public SecurityConfig(JwtAuthFilter jwtAuthFilter,
                           @Value("${app.cors.allowed-origins}") String allowedOriginsCsv) {
         this.jwtAuthFilter = jwtAuthFilter;
-        this.allowedOrigins = Arrays.stream(allowedOriginsCsv.split(","))
+        Set<String> origins = new LinkedHashSet<>();
+        Arrays.stream(allowedOriginsCsv.split(","))
                 .map(String::trim)
+                .map(s -> s.replaceAll("/+$", ""))
                 .filter(s -> !s.isEmpty())
-                .toList();
+                .forEach(origins::add);
+        // Allow Capacitor Android / iOS WebView origins alongside configured web origins
+        origins.add("https://localhost");
+        origins.add("http://localhost");
+        origins.add("capacitor://localhost");
+        this.allowedOrigins = List.copyOf(origins);
     }
 
     @Bean

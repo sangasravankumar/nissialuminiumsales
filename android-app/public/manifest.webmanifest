@@ -1,0 +1,19 @@
+{
+  "name": "Nissi Aluminium Works – Sales App",
+  "short_name": "Nissi Sales",
+  "description": "Mobile sales, quotation, invoice, payment & WhatsApp manager for Nissi Aluminium Works.",
+  "start_url": "/shop/login",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e40af",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

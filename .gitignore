@@ -5,4 +5,10 @@ backend/target/
 backend/storage/
 frontend/node_modules/
 frontend/dist/
+android-app/node_modules/
+android-app/dist/
+android-app/.env
+android-app/android/.gradle/
+android-app/android/build/
+android-app/android/app/build/
 *.log
